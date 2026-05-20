@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle Arduino</title>
+    <style>
+        .btn-ligar { background-color: green; color: white; padding: 15px; border: none; cursor: pointer; }
+        .btn-desligar { background-color: red; color: white; padding: 15px; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+<h1>Controle de LED</h1>
+
+<form th:action="@{/alternar}" method="post">
+    <button type="submit"
+            th:class="${statusLed} ? 'btn-desligar' : 'btn-ligar'"
+            th:text="${statusLed} ? 'DESLIGAR LED' : 'LIGAR LED'">
+    </button>
+</form>
+
+<h2>Histórico de Ações</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Ação</th>
+        <th>Data/Hora</th>
+    </tr>
+    <tr th:each="h : ${lista}">
+        <td th:text="${h.id}"></td>
+        <td th:text="${h.acao}"></td>
+        <td th:text="${#temporals.format(h.dataHora, 'dd/MM/yyyy HH:mm:ss')}"></td>
+    </tr>
+</table>
+</body>
+</html>
