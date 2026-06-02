@@ -1,0 +1,134 @@
+/* ── Card container ─────────────────────────────────────────── */
+.cartao {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.09);
+}
+
+/* ── Imagem ──────────────────────────────────────────────────── */
+.cartao img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #f3f4f6;
+    display: block;
+}
+
+/* fallback quando a url está vazia ou quebrada */
+.cartao img[src="SUA IMAGEM AQUI"],
+.cartao img:not([src]),
+.cartao img[src=""] {
+    height: 190px;
+    background: #f3f4f6;
+}
+
+/* ── Corpo ───────────────────────────────────────────────────── */
+.cartao-conteudo {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0;
+}
+
+/* nome */
+.cartao-conteudo h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0 0 6px;
+    line-height: 1.3;
+}
+
+/* descrição */
+.cartao-conteudo p:first-of-type {
+    font-size: 0.8125rem;
+    color: #6b7280;
+    line-height: 1.55;
+    margin: 0 0 14px;
+    flex: 1;
+}
+
+/* linhas de categoria / valor / status */
+.cartao-conteudo p {
+    font-size: 0.8125rem;
+    color: #374151;
+    margin: 0 0 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cartao-conteudo p strong {
+    color: #111827;
+    font-weight: 600;
+    min-width: fit-content;
+}
+
+/* ── Separador antes do preço ────────────────────────────────── */
+.cartao-conteudo p:nth-last-child(2) {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+}
+
+/* ── Preço destacado ─────────────────────────────────────────── */
+.cartao-conteudo p:nth-last-child(2) {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ── Badge de status ─────────────────────────────────────────── */
+.cartao-conteudo p:last-child {
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+/* texto "Disponível" fica verde, "Indisponível" fica vermelho     */
+.cartao-conteudo p:last-child {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+}
+
+.cartao-conteudo p:last-child::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: #d1d5db;
+}
+
+.cartao-conteudo p:last-child:has(+ *) {
+}
+
+.cartao[data-disponivel="true"] .cartao-conteudo p:last-child::before {
+    background: #22c55e;
+}
+
+.cartao[data-disponivel="false"] .cartao-conteudo p:last-child::before {
+    background: #ef4444;
+}
+
+@media (max-width: 480px) {
+    .cartao img {
+        height: 160px;
+    }
+
+    .cartao-conteudo {
+        padding: 14px 14px 16px;
+    }
+}
