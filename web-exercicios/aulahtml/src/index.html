@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>teste</title>
+    <link rel="stylesheet" href="curriculo.css">
+</head>
+
+<body>
+
+    <img src="yuri22.png" alt="Foto de perfil" width="250" title="Meu Perfil" />
+    <h1 class="text-center"> Felipe <strong>Isaia</strong> Faria </h1>
+    <h2 class="text-center"> <em>Desenvolvedor</em> </h2>
+
+
+    <p class="bio"> Desenvolvedor de <strong>sistemas</strong> que desenvolve
+        <mark><span class="highlight">soluções</span></mark> desenvolvidas para <em>solucionar</em> soluções
+    </p>
+
+    <form id="meuFormulario" action="/enviarCurriculo" method="post">
+        <label for="nome">Nome:</label><br>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome" required><br><br>
+
+        <label for="email">E-mail:</label><br>
+        <input type="email" id="email" name="email" placeholder="seu@email.com" required><br><br>
+
+        <label for="curso">Curso de Interesse:</label><br>
+        <select id="curso" name="curso">
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="js">JavaScript</option>
+        </select><br><br>
+
+        <fieldset style="border:1px solid #ccc; padding:12px; margin-bottom:14px;">
+            <legend>Gênero</legend>
+            <label style="margin-right:16px;"><input type="radio" id="masc" name="genero" value="masculino"> Masculino</label>
+            <label><input type="radio" id="fem" name="genero" value="feminino"> Feminino</label>
+        </fieldset>
+
+        <fieldset style="border:1px solid #ccc; padding:12px; margin-bottom:14px;">
+            <legend>Interesses</legend>
+            <label style="margin-right:12px;"><input type="checkbox" id="html" name="interesses" value="HTML"> HTML</label>
+            <label style="margin-right:12px;"><input type="checkbox" id="css" name="interesses" value="CSS"> CSS</label>
+            <label><input type="checkbox" id="javascript" name="interesses" value="js"> JavaScript</label>
+        </fieldset>
+
+        <label for="mensagem">Mensagem:</label><br>
+        <textarea id="mensagem" name="mensagem" rows="4" cols="40"></textarea><br><br>
+
+        <input type="submit" value="Enviar">
+    </form>
+
+
+
+
+    <p class="text-center section-title"> Habilidades </p>
+    <ul class="skills-list">
+
+
+
+
+
+        <li>HTML</li>
+        <li>JavaScript</li>
+        <li>Vue</li>
+        <li>Prisma</li>
+        <li id="btnhabilidade">vibe coder</li>
+
+    </ul>
+
+    <button onclick="mostrarHabilidade()">HABILIDADE MUITO SECRETA </button>
+
+    <table class="curriculo">
+        <tr>
+            <th>Habilidade</th>
+            <th>Nível</th>
+            <th>Experiência (anos)</th>
+        </tr>
+        <tr>
+            <td>HTML</td>
+            <td>Intermediario</td>
+            <td>3</td>
+        </tr>
+        <tr>
+            <td>JavaScript</td>
+            <td>Intermediário</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Vue</td>
+            <td>Intermediário</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>Prisma</td>
+            <td>Intermediário</td>
+            <td>1</td>
+        </tr>
+    </table>
+
+    <button onclick="apresentar()">habilidades console</button>
+    <button id="btnDarkMode" style="margin-left: 12px; padding: 8px 14px;">Modo Dark</button>
+
+    <p class="text-center"><a href="https://www.linkedin.com/in/felipeisaia" target="_blank"><img src="linkedin.png"
+                alt="LinkedIn" width="80" title="Meu LinkedIn"></a></p>
+    <p class="social-links"><a href="https://github.com/felipeisaia" target="_blank">GitHub</a> <a
+            href="https://www.instagram.com/felipeisaia1" target="_blank">Instagram</a>
+    </p>
+    <p class="text-center"><a href="https://portfolio-henna-beta-69.vercel.app/" class="button-link">Ver
+            Portfólio</a></p>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

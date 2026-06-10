@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="criarUsuario()">Crie usuario</button>
+    <button onclick="buscarUsuarios()">Buscar Usuários</button>
+
+
+    
+</body>
+<script>
+    async function buscarUsuarios() {
+        const resposta = await fetch('http://localhost:3000/usuarios');
+        const dados = await resposta.json();
+
+        console.log(dados);
+        res.status(201).json(novoUsuario)
+        
+    }
+
+
+
+    async function criarUsuario() {
+        await fetch("http://localhost:3000/usuarios", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                nome: "Pedro"
+            })
+        })
+        
+    }
+
+
+</script>
+</html>

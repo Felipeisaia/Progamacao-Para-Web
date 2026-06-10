@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamentos - Dental MVP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard" class="sidebar-logo">
+                    <i class="fas fa-tooth"></i>
+                    <h2>Dental MVP</h2>
+                </a>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="/patients" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    Pacientes
+                </a>
+                <a href="/appointments" class="nav-item active">
+                    <i class="fas fa-calendar-alt"></i>
+                    Agendamentos
+                </a>
+                <a href="/finances" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Financeiro
+                </a>
+            </div>
+        </nav>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Agendamentos</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-menu">
+                        <div class="user-avatar" id="userAvatar"></div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" class="dropdown-item" id="userProfile">
+                                <i class="fas fa-user"></i>
+                                Meu Perfil
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Agenda de Consultas</h1>
+                    <p class="page-description">Gerencie seus agendamentos e consultas</p>
+                </div>
+
+                <!-- Actions Bar -->
+                <div class="d-flex justify-between items-center mb-4">
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-primary" id="newAppointmentBtn">
+                            <i class="fas fa-plus"></i>
+                            Novo Agendamento
+                        </button>
+                        <button class="btn btn-secondary" id="todayBtn">
+                            <i class="fas fa-calendar-day"></i>
+                            Hoje
+                        </button>
+                    </div>
+                    <div class="d-flex gap-3 items-center">
+                        <input type="date" id="dateFilter" class="form-control" style="width: auto;">
+                        <select id="statusFilter" class="form-control" style="width: auto;">
+                            <option value="">Todos os status</option>
+                            <option value="SCHEDULED">Agendado</option>
+                            <option value="CONFIRMED">Confirmado</option>
+                            <option value="IN_PROGRESS">Em Andamento</option>
+                            <option value="COMPLETED">Concluído</option>
+                            <option value="CANCELLED">Cancelado</option>
+                            <option value="NO_SHOW">Faltou</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Appointments List -->
+                <div class="card">
+                    <div class="card-body">
+                        <div id="appointmentsContainer">
+                            <!-- Appointments will be loaded here -->
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div id="paginationContainer" class="d-flex justify-center mt-4">
+                            <!-- Pagination will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="loading-overlay">
+        <div class="loading-spinner" style="max-width: 600px; width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                <h3 id="modalTitle">Novo Agendamento</h3>
+                <button id="closeModal" style="background: none; border: none; font-size: var(--font-size-xl); cursor: pointer;">&times;</button>
+            </div>
+            
+            <form id="appointmentForm">
+                <input type="hidden" id="appointmentId">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="appointmentPatient">Paciente *</label>
+                        <select id="appointmentPatient" name="patientId" required>
+                            <option value="">Selecione um paciente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Data *</label>
+                        <input type="date" id="appointmentDate" name="date" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="appointmentTime">Horário *</label>
+                        <input type="time" id="appointmentTime" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDuration">Duração (min)</label>
+                        <input type="number" id="appointmentDuration" name="duration" value="60" min="15" max="480">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentStatus">Status</label>
+                        <select id="appointmentStatus" name="status">
+                            <option value="SCHEDULED">Agendado</option>
+                            <option value="CONFIRMED">Confirmado</option>
+                            <option value="IN_PROGRESS">Em Andamento</option>
+                            <option value="COMPLETED">Concluído</option>
+                            <option value="CANCELLED">Cancelado</option>
+                            <option value="NO_SHOW">Faltou</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="appointmentTreatment">Tratamento</label>
+                        <input type="text" id="appointmentTreatment" name="treatment" placeholder="Ex: Limpeza, Restauração, Canal...">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentPrice">Valor (R$)</label>
+                        <input type="number" id="appointmentPrice" name="price" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointmentNotes">Observações</label>
+                    <textarea id="appointmentNotes" name="notes" rows="3" placeholder="Observações sobre o agendamento..."></textarea>
+                </div>
+
+                <div class="d-flex gap-3 justify-end">
+                    <button type="button" class="btn btn-outline" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/appointments.js"></script>
+</body>
+</html>

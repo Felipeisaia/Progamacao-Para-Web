@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Dental MVP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard" class="sidebar-logo">
+                    <i class="fas fa-tooth"></i>
+                    <h2>Dental MVP</h2>
+                </a>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="/patients" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    Pacientes
+                </a>
+                <a href="/appointments" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    Agendamentos
+                </a>
+                <a href="/finances" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Financeiro
+                </a>
+            </div>
+        </nav>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-menu">
+                        <div class="user-avatar" id="userAvatar">
+                            <!-- User initials will be inserted here -->
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" class="dropdown-item" id="userProfile">
+                                <i class="fas fa-user"></i>
+                                Meu Perfil
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Bem-vindo ao seu consultório</h1>
+                    <p class="page-description">Visão geral das suas atividades e estatísticas</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="btn btn-primary" id="newAppointmentBtn">
+                        <i class="fas fa-plus"></i>
+                        Novo Agendamento
+                    </button>
+                    <button class="btn btn-secondary" id="newPatientBtn">
+                        <i class="fas fa-user-plus"></i>
+                        Novo Paciente
+                    </button>
+                    <button class="btn btn-success" id="addIncomeBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        Adicionar Receita
+                    </button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats cards will be inserted here -->
+                </div>
+
+                <!-- Dashboard Content Grid -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-xl); margin-top: var(--spacing-2xl);">
+                    <!-- Today's Appointments -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Agendamentos de Hoje</h3>
+                            <a href="/appointments" class="btn btn-sm btn-outline">Ver Todos</a>
+                        </div>
+                        <div class="card-body">
+                            <div id="todayAppointments">
+                                <!-- Today's appointments will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3>Atividade Recente</h3>
+                        <div id="recentActivity">
+                            <!-- Recent activity will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="card" style="margin-top: var(--spacing-xl);">
+                    <div class="card-header">
+                        <h3 class="card-title">Próximos Agendamentos</h3>
+                        <a href="/appointments" class="btn btn-sm btn-outline">Ver Agenda</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="upcomingAppointments">
+                            <!-- Upcoming appointments will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

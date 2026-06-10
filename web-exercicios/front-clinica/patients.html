@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - Dental MVP</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/dashboard" class="sidebar-logo">
+                    <i class="fas fa-tooth"></i>
+                    <h2>Dental MVP</h2>
+                </a>
+            </div>
+            <div class="sidebar-nav">
+                <a href="/dashboard" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="/patients" class="nav-item active">
+                    <i class="fas fa-users"></i>
+                    Pacientes
+                </a>
+                <a href="/appointments" class="nav-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    Agendamentos
+                </a>
+                <a href="/finances" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Financeiro
+                </a>
+            </div>
+        </nav>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Pacientes</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-menu">
+                        <div class="user-avatar" id="userAvatar"></div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" class="dropdown-item" id="userProfile">
+                                <i class="fas fa-user"></i>
+                                Meu Perfil
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sair
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Gestão de Pacientes</h1>
+                    <p class="page-description">Cadastre e gerencie informações dos seus pacientes</p>
+                </div>
+
+                <!-- Actions Bar -->
+                <div class="d-flex justify-between items-center mb-4">
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-primary" id="newPatientBtn">
+                            <i class="fas fa-user-plus"></i>
+                            Novo Paciente
+                        </button>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <input type="text" id="searchInput" placeholder="Buscar pacientes..." 
+                               style="padding: var(--spacing-sm) var(--spacing-md); border: 2px solid var(--border-gray); border-radius: var(--border-radius-md); min-width: 250px;">
+                    </div>
+                </div>
+
+                <!-- Patients List -->
+                <div class="card">
+                    <div class="card-body">
+                        <div id="patientsContainer">
+                            <!-- Patients will be loaded here -->
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div id="paginationContainer" class="d-flex justify-center mt-4">
+                            <!-- Pagination will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Patient Modal -->
+    <div id="patientModal" class="loading-overlay">
+        <div class="loading-spinner" style="max-width: 600px; width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                <h3 id="modalTitle">Novo Paciente</h3>
+                <button id="closeModal" style="background: none; border: none; font-size: var(--font-size-xl); cursor: pointer;">&times;</button>
+            </div>
+            
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="patientName">Nome completo *</label>
+                        <input type="text" id="patientName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Telefone *</label>
+                        <input type="tel" id="patientPhone" name="phone" required>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="patientEmail">Email</label>
+                        <input type="email" id="patientEmail" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientCpf">CPF</label>
+                        <input type="text" id="patientCpf" name="cpf" maxlength="14">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="patientBirthDate">Data de nascimento</label>
+                        <input type="date" id="patientBirthDate" name="birthDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientEmergencyContact">Contato de emergência</label>
+                        <input type="text" id="patientEmergencyContact" name="emergencyContact">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientAddress">Endereço</label>
+                    <input type="text" id="patientAddress" name="address">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label for="patientCity">Cidade</label>
+                        <input type="text" id="patientCity" name="city">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientState">Estado</label>
+                        <input type="text" id="patientState" name="state" maxlength="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientZipCode">CEP</label>
+                        <input type="text" id="patientZipCode" name="zipCode" maxlength="9">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientAllergies">Alergias</label>
+                    <textarea id="patientAllergies" name="allergies" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientMedications">Medicamentos em uso</label>
+                    <textarea id="patientMedications" name="medications" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="patientNotes">Observações</label>
+                    <textarea id="patientNotes" name="notes" rows="3"></textarea>
+                </div>
+
+                <div class="d-flex gap-3 justify-end">
+                    <button type="button" class="btn btn-outline" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Salvar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/patients.js"></script>
+</body>
+</html>

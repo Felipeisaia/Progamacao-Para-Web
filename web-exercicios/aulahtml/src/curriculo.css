@@ -1,0 +1,205 @@
+.social-links a {
+    color: #0066cc;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+.button-link {
+    background-color: #007BFF;
+    color: #fff;
+    border-radius: 5px;
+    padding: 10px 20px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.button-link:hover {
+    background-color: #0056b3;
+}
+
+table.curriculo {
+    width: 90%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin: 20px auto;
+}
+
+table.curriculo th,
+table.curriculo td {
+    border: 1px solid #999;
+    padding: 8px;
+    text-align: left;
+}
+
+table.curriculo th {
+    background-color: #0066cc;
+    color: #fff;
+}
+
+table.curriculo tr:hover {
+    background-color: #eef;
+}
+
+
+.lorem1 { background-color: #9d83cc; color: rgb(56, 184, 17); }
+.lorem2 { background-color: #20946d; color: rgb(56, 184, 17); }
+.lorem3 { background-color: #391a63; color: rgb(56, 184, 17); }
+
+body {
+    background-color: #fafafa;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: darkblue;
+    margin: 0.5em 0;
+}
+
+h2 {
+    font-size: 1.5em;
+    color: teal;
+    margin: 0.25em 0 1em;
+}
+
+.bio {
+    color: aqua;
+    font-size: 1.1em;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px auto;
+    max-width: 800px;
+}
+
+
+.lorem1 { background-color: #9d83cc; color: crimson; }
+.lorem2 { background-color: #20946d; color: rgb(37, 192, 153); }
+.lorem3 { background-color: #2f631a; color: rgb(88, 231, 45); }
+
+
+.highlight { color: orange; }
+
+
+form {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+form input[type="submit"] {
+    background: #007BFF;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background: #0056b3;
+}
+
+
+.skills-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0 auto 20px;
+    max-width: 400px;
+}
+
+.skills-list li {
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.social-links {
+    text-align: center;
+    margin: 20px 0;
+}
+
+
+.section-title {
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+#btnhabilidade {
+    display: none;
+}
+
+body.dark-mode {
+    background-color: #1e1e1e;
+    color: #f2f2f2;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode table.curriculo th,
+body.dark-mode table.curriculo td,
+body.dark-mode .bio,
+body.dark-mode .lorem1,
+body.dark-mode .lorem2,
+body.dark-mode .lorem3 {
+    color: #f2f2f2;
+}
+
+body.dark-mode form {
+    background: #2a2a2a;
+    border-color: #555;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #333;
+    color: #f2f2f2;
+    border-color: #555;
+}
+
+body.dark-mode input[type="submit"],
+body.dark-mode .button-link {
+    background: #0056b3;
+}
+
+body.dark-mode table.curriculo th {
+    background-color: #444;
+}
+
+body.dark-mode table.curriculo tr:hover {
+    background-color: #333;
+}
